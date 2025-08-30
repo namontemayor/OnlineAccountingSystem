@@ -1,0 +1,28 @@
+@page
+@model AddAccountModel
+@{
+    ViewData["Title"] = "Add Account";
+}
+<h1>Add Account</h1>
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="Account.Code" class="form-label">Account Code</label>
+        <input asp-for="Account.Code" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Account.Name" class="form-label">Account Name</label>
+        <input asp-for="Account.Name" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Account.Type" class="form-label">Type</label>
+        <select asp-for="Account.Type" class="form-control">
+            <option value="Asset">Asset</option>
+            <option value="Liability">Liability</option>
+            <option value="Equity">Equity</option>
+            <option value="Revenue">Revenue</option>
+            <option value="Expense">Expense</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-success">Save</button>
+    <a asp-page="/TrialBalance" class="btn btn-secondary">Cancel</a>
+</form>

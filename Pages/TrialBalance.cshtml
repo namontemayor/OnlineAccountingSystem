@@ -1,0 +1,60 @@
+@page
+@model TrialBalanceModel
+@{
+    var totalDebit = Model.AccountBalances.Sum(x => x.Debit);
+    var totalCredit = Model.AccountBalances.Sum(x => x.Credit);
+    var isBalanced = totalDebit == totalCredit;
+    var totalBalance = totalDebit - totalCredit;
+}
+@if (!isBalanced)
+{
+    <div class="alert alert-danger mt-3" role="alert">
+        <strong>Warning:</strong> Total Debit (@totalDebit) does not match Total Credit (@totalCredit)!
+    </div>
+}
+@{
+    ViewData["Title"] = "Trial Balance";
+}
+
+<h1>Trial Balance</h1>
+<a class="btn btn-primary mb-3" asp-page="/AddTransaction">Add Entry</a>
+<a class="btn btn-secondary mb-3" asp-page="/AddAccount">Add Account</a>
+<a class="btn btn-success mb-3" href="/TrialBalance?handler=DownloadExcel">Download as Excel</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Account ID</th>
+            <th>Code</th>
+            <th>Account Name</th>
+            <th>Type</th>
+            <th>Debit</th>
+            <th>Credit</th>
+            <th>Balance</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.AccountBalances)
+        {
+            <tr>
+                <td>@item.AccountId</td>
+                <td>@item.Code</td>
+                <td>@item.AccountName</td>
+                <td>@item.AccountType</td>
+                <td class="text-end">@item.Debit</td>
+                <td class="text-end">@item.Credit</td>
+                <td class="text-end">@item.Balance</td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td class="fw-bold text-end">Totals:</td>
+            <td class="fw-bold @(isBalanced ? "table-success" : "table-danger") text-end">@totalDebit</td>
+            <td class="fw-bold @(isBalanced ? "table-success" : "table-danger") text-end">@totalCredit</td>
+            <td class="fw-bold @(isBalanced ? "table-success" : "table-danger") text-end">@totalBalance</td>
+        </tr>
+    </tfoot>
+</table>

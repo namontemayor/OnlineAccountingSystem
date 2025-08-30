@@ -1,0 +1,30 @@
+@page
+@model BalanceSheetModel
+@{
+    ViewData["Title"] = "Balance Sheet";
+}
+<h1>Balance Sheet</h1>
+<a class="btn btn-success mb-3" href="/BalanceSheet?handler=DownloadExcel">Download as Excel</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Account Name</th>
+            <th>Type</th>
+            <th>Debit</th>
+            <th>Credit</th>
+            <th>Balance</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.AccountBalances)
+        {
+            <tr>
+                <td>@item.AccountName</td>
+                <td>@item.AccountType</td>
+                <td>@item.Debit</td>
+                <td>@item.Credit</td>
+                <td>@item.Balance</td>
+            </tr>
+        }
+    </tbody>
+</table>
